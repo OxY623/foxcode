@@ -1,0 +1,6 @@
+# Разрешаем поисковым роботам сканировать публичные страницы.
+User-agent: *
+Allow: /
+
+# Адрес карты сайта должен совпадать с url в _data/site.js.
+Sitemap: https://oxy623.github.io/foxcode/sitemap.xml

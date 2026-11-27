@@ -1,0 +1,27 @@
+---
+permalink: /sitemap.xml
+layout: false
+eleventyExcludeFromCollections: true
+---
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for path in site.staticPages %}
+  <url>
+    <loc>{{ site.url }}{{ path }}</loc>
+  </url>
+  {% endfor %}
+  {% for track in collections.courseTracks %}
+  <url>
+    <loc>{{ site.url }}{{ track.url }}</loc>
+  </url>
+  {% endfor %}
+  {% for module in collections.courseModules %}
+  <url>
+    <loc>{{ site.url }}{{ module.url }}</loc>
+  </url>
+  {% endfor %}
+  {% for lesson in collections.courseLessons %}
+  <url>
+    <loc>{{ site.url }}{{ lesson.url }}</loc>
+  </url>
+  {% endfor %}
+</urlset>

@@ -11,6 +11,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("scripts");
   eleventyConfig.addPassthroughCopy("index.html");
   eleventyConfig.addPassthroughCopy("pages/*.html");
+  eleventyConfig.addPassthroughCopy("robots.txt");
 
   eleventyConfig.addCollection("courseModules", (collectionApi) => (
     collectionApi
