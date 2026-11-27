@@ -2,7 +2,8 @@
 const markdownItContainer = require("markdown-it-container");
 
 module.exports = function (eleventyConfig) {
-  eleventyConfig.setTemplateFormats(["md"]);
+  // Markdown создаёт страницы курса, а Nunjucks рендерит общие макеты.
+  eleventyConfig.setTemplateFormats(["md", "njk"]);
 
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("fonts");
