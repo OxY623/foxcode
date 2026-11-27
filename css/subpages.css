@@ -1,0 +1,141 @@
+/* ================= ПОДСТРАНИЦЫ ================= */
+.subpage-main {
+  padding: 68px var(--container-padding) 96px;
+}
+
+.subpage-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) minmax(220px, 1fr);
+  gap: 48px;
+  align-items: end;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.subpage-title {
+  font-family: var(--font-hero);
+  font-size: clamp(56px, 7vw, 100px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.subpage-intro {
+  max-width: 620px;
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.6;
+}
+
+.subpage-section {
+  padding-top: 64px;
+}
+
+.subpage-section-title {
+  margin-bottom: 32px;
+  font-family: var(--font-heading);
+  font-size: 32px;
+  text-transform: uppercase;
+}
+
+.subpage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.subpage-card {
+  min-height: 260px;
+  padding: 32px;
+  border-right: 1px solid var(--border-default);
+}
+
+.subpage-card:last-child {
+  border-right: 0;
+}
+
+.subpage-card-title {
+  margin-bottom: 16px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.subpage-card-text {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.subpage-link {
+  display: inline-flex;
+  margin-top: 24px;
+  color: var(--text-color);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.subpage-link:hover {
+  color: var(--accent-color);
+}
+
+.subpage-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.subpage-contact > * {
+  padding: 32px;
+  border-right: 1px solid var(--border-default);
+}
+
+.subpage-contact > *:last-child {
+  border-right: 0;
+}
+
+@media (max-width: 800px) {
+  .subpage-main {
+    padding-top: 48px;
+  }
+
+  .subpage-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .subpage-intro {
+    margin-left: 0;
+  }
+
+  .subpage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subpage-card {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .subpage-card:last-child {
+    border-bottom: 0;
+  }
+
+  .subpage-contact {
+    grid-template-columns: 1fr;
+  }
+
+  .subpage-contact > * {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .subpage-contact > *:last-child {
+    border-bottom: 0;
+  }
+}

@@ -1,0 +1,675 @@
+/* ================= БАЗОВЫЕ СТИЛИ ================= */
+body {
+  /* Шрифты и цвета берутся из переменных: так цветовую тему или шрифты можно менять в одном файле. */
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  font-size: 16px;
+}
+
+/* box-sizing:border-box упрощает расчёт ширины:
+   padding теперь входит в указанный размер элемента. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+  Частая ошибка начинающих: сначала задать width 100%, а затем не учитывать
+  padding и border при расчёте ширины. box-sizing:border-box решает эту проблему.
+  Подробнее: https://developer.mozilla.org/ru/docs/Web/CSS/box-sizing
+*/
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a[aria-current='page'] {
+  font-weight: bold;
+  color: #000;
+  pointer-events: none; /* опционально: отключаем повторный клик по ссылке */
+  cursor: default;
+}
+
+h1,
+h2,
+.hero_title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  overflow-wrap: break-word; /* современный стандарт */
+  word-wrap: break-word;
+}
+
+section {
+  padding: 68px var(--container-padding) 0;
+}
+
+.border {
+  width: 1px;
+  height: 1px;
+  background: var(--border-default);
+}
+
+.button {
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 18px;
+  border: 1px solid var(--background-primary);
+  border-radius: 6px;
+  background: var(--background-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button:hover {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  box-shadow: 0 4px 14px var(--accent-soft);
+}
+
+.button_title {
+  color: var(--text-inverse);
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 1px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap; /* Запрещаем перенос текста на новую строку */
+  overflow: hidden; /* Прячем всё, что не поместилось в блок */
+  text-overflow: ellipsis; /* Добавляем многоточие в конце */
+}
+
+.button:hover .button_title {
+  color: var(--text-inverse);
+}
+
+.link-icon {
+  display: inline-flex;
+  box-sizing: border-box;
+  border: 1px solid var(--background-primary);
+  border-radius: 500px;
+  width: 34px;
+  height: 34px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  color: var(--text-color);
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 1px;
+  text-align: left;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.link-icon:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--text-inverse);
+}
+
+/* ================= HEADER ================= */
+.header {
+  max-width: var(--container-width);
+  width: 100%;
+  min-height: 70px;
+  margin: 0 auto;
+  padding: 68px var(--container-padding) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.header_nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 32px;
+}
+
+.header_container {
+  /* Flex выравнивает логотип и меню по одной горизонтальной линии.
+     space-between прижимает их к противоположным краям контейнера. */
+  max-width: 1784px;
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.header_border {
+  width: 100%;
+  margin-top: 32px;
+}
+/* ================= LOGOTYPE ================= */
+.logotype {
+  /* Inline-flex позволяет логотипу не растягиваться и сохранять компактный размер. */
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.logotype__link {
+  display: flex;
+  height: 41px;
+  align-items: center;
+  text-decoration: none;
+  gap: 14px;
+  padding-right: 14px;
+  color: var(--text-color);
+  transition: opacity 0.2s ease;
+}
+
+.logotype__link:hover {
+  opacity: 0.85;
+  color: var(--accent-color);
+}
+
+.logotype__img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.logotype__text {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: -3px;
+}
+
+/* ================= NAVIGATION ================= */
+.nav__list {
+  /* Основное меню — это flex: пункты идут в ряд и управляются общим gap. */
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav__item {
+  position: relative;
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--text-color);
+  transition: all 0.2s ease;
+}
+
+.nav__link:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+/*
+  Стрелка нарисована только CSS-псевдоэлементом ::after.
+  Это не картинка: размер задаётся рамками элемента, а поворотом трансформируется
+  в стрелку вниз или вверх.
+
+  Для собственного редактирования изучите:
+  - Псевдоэлементы: https://developer.mozilla.org/ru/docs/Web/CSS/Pseudo-elements
+  - transform: https://developer.mozilla.org/ru/docs/Web/CSS/transform
+*/
+.nav__item--dropdown > .nav__link::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.nav__item--dropdown:hover > .nav__link::after {
+  transform: rotate(225deg) translateY(-1px);
+}
+
+/* ================= DROPDOWN SUBMENU ================= */
+.nav__sublist {
+  /* Абсолютное позиционирование «отрывает» выпадающее меню от потока.
+     Оно появляется относительно родителя .nav__item--dropdown. */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  padding: 8px 0;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 10px 25px var(--shadow-color);
+  z-index: 100;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.nav__item--dropdown:hover .nav__sublist,
+.nav__item--dropdown:focus-within .nav__sublist {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav__sublink {
+  display: block;
+  padding: 10px 18px;
+  font-size: 1.1rem;
+  color: var(--text-color);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    text-decoration 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav__sublink:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-right__list {
+  width: 100%;
+  max-width: 134px;
+  height: 34px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-right__list .nav__item {
+  margin: 0;
+}
+
+.navbar-right__border {
+  height: 40px;
+}
+
+/* ================= MAIN CONTENT ================= */
+main {
+  max-width: var(--container-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ================= HERO ================= */
+.hero {
+  width: 100%;
+  padding: 68px var(--container-padding) 0;
+}
+
+.hero_container {
+  /* Вертикальный flex упорядочивает заголовок, изображение и разделитель сверху вниз. */
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hero_title {
+  /*
+    Ошибка из предыдущей версии: title раньше был привязан к фиксированной высоте.
+    Фиксированная height ломалась при переносе текста. Сейчас используется
+    только max-width, поэтому заголовок растёт по высоте естественно.
+
+    clamp и адаптивная типографика:
+    https://developer.mozilla.org/ru/docs/Web/CSS/clamp
+  */
+  max-width: 620px;
+  color: var(--text-color);
+  font-family: var(--font-hero);
+  font-size: 100px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: 0px;
+  text-align: left;
+  text-transform: none;
+}
+
+.hero_title span {
+  color: var(--accent-color);
+}
+
+.hero_image {
+  /* width:100% растягивает изображение по ширине блока;
+     height:auto сохраняет исходное соотношение сторон и не даёт картинке стать искажённой. */
+  width: 100%;
+  height: auto;
+}
+
+.hero_border {
+  margin-top: 32px;
+  width: 100%;
+}
+
+/* ================= WHAT WE DO ================= */
+.what-we-do {
+  padding: 64px var(--container-padding);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.what-we-do_container {
+  /* Flex раскладывает заголовок, разделитель и сетку карточек в одну строку на широком экране. */
+  display: flex;
+  align-items: stretch;
+  gap: 32px;
+  width: 100%;
+  position: relative;
+}
+
+.what-we-do_title {
+  color: var(--text-color);
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0px;
+  text-align: left;
+  text-transform: uppercase;
+  flex: 0 0 530px;
+}
+
+.what-we-do_border {
+  /* У элемента класса .border базовое правило height: 1px.
+     Для вертикальной линии это правило нужно переопределить на height: auto,
+     чтобы align-self: stretch растянул элемент по высоте карточек. */
+  height: auto;
+  align-self: stretch;
+  flex: 0 0 1px;
+}
+
+.what-we-do_bottom-border {
+  margin-top: 64px;
+  width: 100%;
+}
+
+.cards {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cards_list {
+  width: 100%;
+  /*
+    Ошибка из предыдущей версии: были заданы height и жёсткие высоты карточек.
+    При другом тексте кнопка или абзац могли выйти за границы блока.
+
+    Grid удобнее для равных колонок:
+    repeat(2, 1fr) создаёт два столбца одинаковой ширины.
+    minmax(0, 1fr) запрещает содержимому принудительно расширять сетку.
+
+    Полный гид: https://css-tricks.com/snippets/css/complete-guide-grid/
+  */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cards_item {
+  position: relative;
+}
+
+.cards_list .cards_item:nth-child(odd)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 24px;
+  bottom: 24px;
+  width: 1px;
+  height: auto;
+  background-color: var(--border-default);
+}
+
+.cards_list .cards_item:nth-child(-n + 2) {
+  /* Горизонтальная граница отделяет верхний ряд карточек от нижнего,
+     не требуя отдельного элемента-разделителя в HTML. */
+  border-bottom: 1px solid var(--border-default);
+}
+
+.cards_list .cards_item:nth-child(3),
+.cards_list .cards_item:nth-child(4) {
+  padding-top: 32px;
+}
+
+.cards_list .cards_item:nth-child(1),
+.cards_list .cards_item:nth-child(2) {
+  padding-bottom: 32px;
+}
+
+.cards_list .cards_item:nth-child(2)::after,
+.cards_list .cards_item:nth-child(4)::after {
+  content: '';
+  position: absolute;
+  display: none;
+}
+
+/* ================= CARD ================= */
+
+.card {
+  /* Внутри карточки иконка и текст идут рядом.
+     gap задаёт отступ без использования margin у каждого элемента. */
+  display: flex;
+  gap: 32px;
+  padding: 48px;
+}
+.card_image {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+.card_container {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+}
+.card_title {
+  /*
+    Здесь исправлена ошибка предыдущего кода:
+    раньше использовалась не объявленная переменная --text-default.
+    При отсутствии переменной браузер применял бы запасной цвет, но проще
+    использовать общую переменную --text-color из variables.css.
+  */
+  color: var(--text-color);
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0px;
+  text-align: left;
+  text-transform: uppercase;
+}
+.card_description {
+  color: var(--text-color);
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 170%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+/* ================= АДАПТИВ ================= */
+
+/* На среднем экране шапка складывается, а секция «Чем мы занимаемся»
+   перестаёт использовать три жёсткие колонки: заголовок остаётся слева,
+   но карточки могут занимать оставшееся место. */
+@media (max-width: 1200px) {
+  /*
+    Медиазапросы читаются так: «если ширина экрана не больше 1200px,
+    применить правила внутри этого блока».
+
+    Справочник брейкпоинтов и responsive CSS:
+    https://developer.mozilla.org/ru/docs/Web/CSS/CSS_media_queries
+  */
+  :root {
+    --container-padding: 32px;
+  }
+
+  .what-we-do_container {
+    display: grid;
+    grid-template-columns: 240px 1px minmax(0, 1fr);
+  }
+
+  .what-we-do_title {
+    flex-basis: auto;
+  }
+
+  .hero_title {
+    font-size: clamp(64px, 8vw, 100px);
+  }
+
+  .card {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 800px) {
+  :root {
+    --container-padding: 20px;
+  }
+
+  .header {
+    padding-top: 24px;
+  }
+
+  .header_container {
+    align-items: flex-start;
+  }
+
+  .nav__list {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 20px;
+  }
+
+  .nav__sublist {
+    right: 0;
+    left: auto;
+  }
+
+  .hero {
+    padding-top: 48px;
+  }
+
+  .hero_title {
+    max-width: 420px;
+    font-size: clamp(44px, 12vw, 72px);
+  }
+
+  .what-we-do_container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .what-we-do_border {
+    width: 100%;
+    height: 1px;
+  }
+
+  .cards_list {
+    grid-template-columns: 1fr;
+  }
+
+  .cards_list .cards_item {
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .cards_list .cards_item:last-child {
+    border-bottom: 0;
+  }
+
+  .cards_list .cards_item:nth-child(odd)::after,
+  .cards_list .cards_item:nth-child(2)::after,
+  .cards_list .cards_item:nth-child(4)::after {
+    display: none;
+  }
+
+  .cards_list .cards_item:nth-child(n) {
+    padding: 0;
+  }
+
+  .card {
+    padding: 32px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .header_container {
+    flex-direction: column;
+  }
+
+  .nav__list {
+    justify-content: flex-start;
+  }
+
+  .card {
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .card_image {
+    width: 56px;
+    height: 56px;
+  }
+
+  .card_title {
+    font-size: 24px;
+  }
+
+  .card_description {
+    font-size: 16px;
+  }
+}

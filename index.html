@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Лисий код — обучение фронтенду, разработке и полезным навыкам программиста"
+    />
+    <title>Лисий код</title>
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/fonts.css" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <!--
+          HEADER: верхняя область страницы.
+          Ссылка на логотип ведёт на главную — в рабочем проекте href лучше заменить
+          на реальный адрес страницы, например "./index.html".
+
+          Алгоритм семантической разметки MDN:
+          https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content
+        -->
+    <header class="header">
+      <div class="header_container">
+        <div class="header__logo logotype">
+          <a
+            href="./index.html"
+            aria-current="page"
+            class="logotype__link active"
+            aria-label="Лисий код — на главную"
+          >
+            <img class="logotype__img" src="./images/logon.png" alt="" />
+            <span class="logotype__text">Лисий код</span>
+          </a>
+        </div>
+
+        <!--
+          <nav> используется один раз для одной навигационной области.
+          Вложенный <nav> внутри другого был лишним; правая зона вынесена отдельно.
+          О структуре навигации: https://developer.mozilla.org/ru/docs/Web/HTML/Element/nav
+          О доступных названиях областей: https://developer.mozilla.org/ru/docs/Web/Accessibility/ARIA/Attributes/aria-label
+        -->
+        <nav class="header_nav nav" aria-label="Основная навигация">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a aria-current="page" href="./index.html" class="nav__link active">Главная</a>
+            </li>
+            <li class="nav__item">
+              <a href="./pages/directions.html" class="nav__link">Направления</a>
+            </li>
+            <li class="nav__item">
+              <a href="./pages/education.html" class="nav__link">Обучение</a>
+            </li>
+            <li class="nav__item"><a href="./pages/blog.html" class="nav__link">Блог</a></li>
+            <li class="nav__item"><a href="./pages/courses.html" class="nav__link">Курсы</a></li>
+            <li class="nav__item nav__item--dropdown">
+              <a href="./pages/about.html" class="nav__link" aria-haspopup="true">Ещё</a>
+              <ul class="nav__sublist">
+                <li class="nav__subitem">
+                  <a href="./pages/about.html" class="nav__sublink">О проекте</a>
+                </li>
+                <li class="nav__subitem">
+                  <a href="./pages/projects.html" class="nav__sublink">Проекты</a>
+                </li>
+                <li class="nav__subitem">
+                  <a href="./pages/materials.html" class="nav__sublink">Материалы</a>
+                </li>
+                <li class="nav__subitem">
+                  <a href="./pages/tips.html" class="nav__sublink">Советы</a>
+                </li>
+                <li class="nav__subitem">
+                  <a href="./pages/contacts.html" class="nav__sublink">Контакты</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="navbar-right">
+          <button type="button" class="navbar-right__button button">
+            <span class="button_title">Let's talk</span>
+          </button>
+          <div class="navbar-right__border border"></div>
+          <ul class="navbar-right__list">
+            <li class="navbar-right__item">
+              <a href="#" class="navbar-right__link link-icon" aria-label="LinkedIn">LN</a>
+            </li>
+            <li class="navbar-right__item">
+              <a href="#" class="navbar-right__link link-icon" aria-label="Instagram">IN</a>
+            </li>
+            <li class="navbar-right__item">
+              <a href="#" class="navbar-right__link link-icon" aria-label="YouTube">YT</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="header_border border"></div>
+    </header>
+
+    <main>
+      <!-- HERO: первый заголовок h1 важен для смысла страницы и SEO -->
+      <section class="hero">
+        <div class="hero_container">
+          <!-- Короткий заголовок сразу объясняет миссию проекта. -->
+          <h1 class="hero_title">Учись. <span>Разрабатывай.</span> Расти.</h1>
+          <img
+            class="hero_image"
+            src="./images/hero-3.png"
+            alt="Студенты вместе изучают и обсуждают разработку"
+          />
+          <div class="hero_border border"></div>
+        </div>
+      </section>
+      <!-- ================= WHAT WE DO ================= -->
+      <section class="what-we-do">
+        <div class="what-we-do_container">
+          <h2 class="what-we-do_title">Чем мы занимаемся</h2>
+          <div class="what-we-do_border border"></div>
+          <div class="cards">
+            <ul class="cards_list">
+              <li class="cards_item">
+                <div class="card">
+                  <img class="card_image" src="./images/icon-block-1.svg" alt="" />
+                  <div class="card_container">
+                    <h3 class="card_title">Frontend</h3>
+                    <p class="card_description">
+                      Осваивайте HTML, CSS и JavaScript: создавайте адаптивные, современные и
+                      доступные интерфейсы.
+                    </p>
+                  </div>
+                </div>
+              </li>
+              <li class="cards_item">
+                <div class="card">
+                  <img class="card_image" src="./images/icon-block-2.svg" alt="" />
+                  <div class="card_container">
+                    <h3 class="card_title">JavaScript</h3>
+                    <p class="card_description">
+                      Разбирайтесь в логике, алгоритмах, DOM и фреймворках, превращая идеи в
+                      работающие приложения.
+                    </p>
+                  </div>
+                </div>
+              </li>
+              <li class="cards_item">
+                <div class="card">
+                  <img class="card_image" src="./images/icon-block-3.svg" alt="" />
+                  <div class="card_container">
+                    <h3 class="card_title">Разработка</h3>
+                    <p class="card_description">
+                      Учитесь собирать проекты целиком: от макета и верстки до публикации и
+                      дальнейшей поддержки.
+                    </p>
+                  </div>
+                </div>
+              </li>
+              <li class="cards_item">
+                <div class="card">
+                  <img class="card_image" src="./images/icon-block-4.svg" alt="" />
+                  <div class="card_container">
+                    <h3 class="card_title">И другие навыки</h3>
+                    <p class="card_description">
+                      Изучайте Git, инструменты разработчика, backend-основы, дизайн интерфейсов и
+                      карьерные практики.
+                    </p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="what-we-do_bottom-border border"></div>
+      </section>
+      <!-- ================= FEATURED WORK SECTION ================= -->
+      <section class="featured-work">
+        <div class="featured-work_container">
+          <div class="featured-work_left"></div>
+          <div class="featured-work_right"></div>
+        </div>
+        <div class="featured-work_border border"></div>
+      </section>
+    </main>
+  </body>
+</html>
