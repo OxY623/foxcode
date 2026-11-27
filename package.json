@@ -1,0 +1,12 @@
+{
+  "name": "foxcode-education-platform",
+  "private": true,
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "markdown-it-container": "^4.0.0"
+  }
+}

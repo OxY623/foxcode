@@ -1,0 +1,75 @@
+---
+layout: layouts/base.njk
+---
+{% set modules = collections.courseModules | modulesForTrack(trackId) %}
+{% set lessons = collections.courseLessons | lessonsForTrack(trackId) %}
+<main class="subpage-main track-page">
+  <nav class="learning-breadcrumbs" aria-label="Хлебные крошки">
+    <ol>
+      <li><a href="../courses.html">Курсы</a></li>
+      <li aria-current="page">{{ title | escape }}</li>
+    </ol>
+  </nav>
+  <header class="subpage-hero">
+    <div>
+      <p class="subpage-eyebrow">
+        Учебный трек · Количество модулей: {{ modules | length }} · Количество уроков: {{ lessons | length }}
+      </p>
+      <h1 class="subpage-title">{{ title | escape }}</h1>
+    </div>
+    <p class="subpage-intro">{{ intro | escape }}</p>
+  </header>
+  <figure class="course-roadmap">
+    <img
+      src="../../images/{{ diagram | escape }}"
+      alt="{{ diagramAlt | escape }}"
+      width="960"
+      height="420"
+    />
+    <figcaption>{{ diagramCaption | escape }}</figcaption>
+  </figure>
+  <section class="learning-panel" aria-labelledby="track-outcome">
+    <h2 id="track-outcome">Результат обучения</h2>
+    <p>{{ outcome | escape }}</p>
+    <p>{{ audience | escape }}</p>
+  </section>
+  <section aria-labelledby="track-program">
+    <h2 class="subpage-section-title" id="track-program">Программа трека</h2>
+    <p data-progress-summary>Пройдено модулей: 0 из {{ modules | length }}.</p>
+    <progress
+      data-track-progress-bar
+      max="{{ modules | length }}"
+      value="0"
+      aria-label="Прогресс по модулям"
+    ></progress>
+    <ol class="track-module-list">
+      {% for module in modules %}
+        {% set moduleLessons = lessons | lessonsForModule(module.data.moduleId, trackId) %}
+        <li class="track-module-card">
+          <h2>
+            <span class="track-module-card__number">{{ module.data.moduleOrder | twoDigits }}</span>
+            {{ module.data.title | escape }}
+          </h2>
+          <p>{{ module.data.description | escape }}</p>
+          <ol class="track-module-card__lessons">
+            {% for lesson in moduleLessons %}
+              <li>
+                <a href="../lessons/{{ lesson.fileSlug }}.html">{{ lesson.data.title | escape }}</a>
+              </li>
+            {% endfor %}
+          </ol>
+          <p class="track-module-card__status" data-module-progress="{{ module.data.moduleId | escape }}">Не начат</p>
+          <a class="subpage-link" href="../modules/{{ module.data.moduleId }}.html">Открыть модуль →</a>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section class="learning-panel" id="final-project" aria-labelledby="final-project-title">
+    <h2 id="final-project-title">Итоговый проект</h2>
+    <p>{{ finalProject | escape }}</p>
+    <a class="subpage-link" href="{{ finalProjectLink | escape }}">Посмотреть идеи проектов →</a>
+  </section>
+  <p class="learning-progress-message" data-progress-status role="status" aria-live="polite">
+    Прогресс сохраняется только в текущем браузере и на этом устройстве.
+  </p>
+</main>

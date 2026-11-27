@@ -5,24 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Лисий код — обучение фронтенду, разработке и полезным навыкам программиста"
+      content="Лисий код — образовательная платформа по веб-разработке. Изучайте технологии, решайте задачи и создавайте проекты для портфолио."
     />
-    <title>Лисий код</title>
+    <meta name="theme-color" content="#fffefd" />
+    <title>Лисий код — учись, создавай, расти</title>
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/fonts.css" />
     <link rel="stylesheet" href="./css/variables.css" />
     <link rel="stylesheet" href="./css/style.css" />
   </head>
 
-  <body>
-    <!--
-          HEADER: верхняя область страницы.
-          Ссылка на логотип ведёт на главную — в рабочем проекте href лучше заменить
-          на реальный адрес страницы, например "./index.html".
-
-          Алгоритм семантической разметки MDN:
-          https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content
-        -->
+  <body id="top">
     <header class="header">
       <div class="header_container">
         <div class="header__logo logotype">
@@ -37,12 +30,6 @@
           </a>
         </div>
 
-        <!--
-          <nav> используется один раз для одной навигационной области.
-          Вложенный <nav> внутри другого был лишним; правая зона вынесена отдельно.
-          О структуре навигации: https://developer.mozilla.org/ru/docs/Web/HTML/Element/nav
-          О доступных названиях областей: https://developer.mozilla.org/ru/docs/Web/Accessibility/ARIA/Attributes/aria-label
-        -->
         <nav class="header_nav nav" aria-label="Основная навигация">
           <ul class="nav__list">
             <li class="nav__item">
@@ -80,19 +67,20 @@
         </nav>
 
         <div class="navbar-right">
-          <button type="button" class="navbar-right__button button">
-            <span class="button_title">Let's talk</span>
-          </button>
+          <a class="button navbar-right__button" href="./pages/courses.html">
+            <span class="button_title">Открыть программу</span>
+          </a>
           <div class="navbar-right__border border"></div>
           <ul class="navbar-right__list">
             <li class="navbar-right__item">
-              <a href="#" class="navbar-right__link link-icon" aria-label="LinkedIn">LN</a>
-            </li>
-            <li class="navbar-right__item">
-              <a href="#" class="navbar-right__link link-icon" aria-label="Instagram">IN</a>
-            </li>
-            <li class="navbar-right__item">
-              <a href="#" class="navbar-right__link link-icon" aria-label="YouTube">YT</a>
+              <a
+                href="https://www.youtube.com/@FoxCodeJS"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="navbar-right__link link-icon"
+                aria-label="Канал «Лисий Код» на YouTube"
+                >YT</a
+              >
             </li>
           </ul>
         </div>
@@ -101,87 +89,231 @@
     </header>
 
     <main>
-      <!-- HERO: первый заголовок h1 важен для смысла страницы и SEO -->
       <section class="hero">
         <div class="hero_container">
-          <!-- Короткий заголовок сразу объясняет миссию проекта. -->
-          <h1 class="hero_title">Учись. <span>Разрабатывай.</span> Расти.</h1>
+          <p class="eyebrow">Понятно. Последовательно. На практике.</p>
+          <h1 class="hero_title">Учись. <span>Создавай.</span> Расти.</h1>
+          <div class="hero_intro">
+            <p>
+              Осваивай веб-разработку шаг за шагом: от первых строк кода до собственных проектов
+              для портфолио.
+            </p>
+            <a class="text-link" href="./pages/directions.html">Посмотреть направления <span aria-hidden="true">↗</span></a>
+          </div>
           <img
             class="hero_image"
             src="./images/hero-3.png"
-            alt="Студенты вместе изучают и обсуждают разработку"
+            alt="Будущие разработчики вместе изучают программирование"
           />
+          <div class="hero_caption">
+            <span>Твой путь в разработке начинается здесь</span>
+            <span>Свой темп / свой путь</span>
+          </div>
           <div class="hero_border border"></div>
         </div>
       </section>
-      <!-- ================= WHAT WE DO ================= -->
-      <section class="what-we-do">
+
+      <section class="what-we-do" id="directions">
         <div class="what-we-do_container">
-          <h2 class="what-we-do_title">Чем мы занимаемся</h2>
+          <div class="section-heading">
+            <p class="eyebrow">Выбирай, с чего начать</p>
+            <h2 class="what-we-do_title">Чем мы занимаемся</h2>
+          </div>
           <div class="what-we-do_border border"></div>
           <div class="cards">
             <ul class="cards_list">
               <li class="cards_item">
-                <div class="card">
+                <article class="card">
                   <img class="card_image" src="./images/icon-block-1.svg" alt="" />
                   <div class="card_container">
-                    <h3 class="card_title">Frontend</h3>
+                    <h3 class="card_title">Веб-основа</h3>
                     <p class="card_description">
-                      Осваивайте HTML, CSS и JavaScript: создавайте адаптивные, современные и
-                      доступные интерфейсы.
+                      Изучай HTML и CSS, чтобы создавать понятные, адаптивные и доступные страницы.
                     </p>
                   </div>
-                </div>
+                </article>
               </li>
               <li class="cards_item">
-                <div class="card">
+                <article class="card">
                   <img class="card_image" src="./images/icon-block-2.svg" alt="" />
                   <div class="card_container">
                     <h3 class="card_title">JavaScript</h3>
                     <p class="card_description">
-                      Разбирайтесь в логике, алгоритмах, DOM и фреймворках, превращая идеи в
-                      работающие приложения.
+                      Освой основы языка, работу со страницей и логику интерактивных приложений.
                     </p>
                   </div>
-                </div>
+                </article>
               </li>
               <li class="cards_item">
-                <div class="card">
+                <article class="card">
                   <img class="card_image" src="./images/icon-block-3.svg" alt="" />
                   <div class="card_container">
-                    <h3 class="card_title">Разработка</h3>
+                    <h3 class="card_title">Собственные проекты</h3>
                     <p class="card_description">
-                      Учитесь собирать проекты целиком: от макета и верстки до публикации и
-                      дальнейшей поддержки.
+                      Закрепляй знания на задачах и собирай работы, которые можно добавить в
+                      портфолио.
                     </p>
                   </div>
-                </div>
+                </article>
               </li>
               <li class="cards_item">
-                <div class="card">
+                <article class="card">
                   <img class="card_image" src="./images/icon-block-4.svg" alt="" />
                   <div class="card_container">
-                    <h3 class="card_title">И другие навыки</h3>
+                    <h3 class="card_title">Инструменты</h3>
                     <p class="card_description">
-                      Изучайте Git, инструменты разработчика, backend-основы, дизайн интерфейсов и
-                      карьерные практики.
+                      Познакомься с Git, редактором кода, инструментами разработчика и основами
+                      командной работы.
                     </p>
                   </div>
-                </div>
+                </article>
               </li>
             </ul>
           </div>
         </div>
         <div class="what-we-do_bottom-border border"></div>
       </section>
-      <!-- ================= FEATURED WORK SECTION ================= -->
-      <section class="featured-work">
+
+      <section class="featured-work" id="practice">
         <div class="featured-work_container">
-          <div class="featured-work_left"></div>
-          <div class="featured-work_right"></div>
+          <div class="featured-work_left">
+            <p class="eyebrow">Меньше теории — больше дела</p>
+            <h2 class="featured-work_title">Знания, которые становятся проектами</h2>
+            <p class="featured-work_paragraf">
+              Каждый новый навык — повод что-нибудь создать. Тренируйся, пробуй разные решения и
+              шаг за шагом пополняй своё портфолио.
+            </p>
+            <a class="button featured-work_button" href="./pages/projects.html">
+              <span class="button_title">Посмотреть идеи проектов</span>
+            </a>
+          </div>
+          <div class="featured-work_right">
+            <article class="featured-work_right__item">
+              <img src="./images/image-brainstorm.png" alt="Команда обсуждает идеи для проекта" />
+              <h3>От идеи к плану</h3>
+            </article>
+            <div class="featured-work_right__items-list">
+              <article class="featured-work_item">
+                <img src="./images/image-collaborate.png" alt="Разработчики работают вместе" class="item__img" />
+                <h3 class="item__title">Работа в команде</h3>
+              </article>
+              <article class="featured-work_item">
+                <img src="./images/image-creation.png" alt="Создание цифрового проекта" class="item__img" />
+                <h3 class="item__title">Создание проекта</h3>
+              </article>
+              <article class="featured-work_item">
+                <img src="./images/image-unite.png" alt="Обучающее сообщество" class="item__img" />
+                <h3 class="item__title">Обмен опытом</h3>
+              </article>
+              <article class="featured-work_item">
+                <img src="./images/image-vision.png" alt="Планирование пути к цели" class="item__img" />
+                <h3 class="item__title">Цель и развитие</h3>
+              </article>
+            </div>
+          </div>
         </div>
         <div class="featured-work_border border"></div>
       </section>
+
+      <section class="learning-path" id="learning">
+        <div class="learning-path__intro">
+          <p class="eyebrow">Твой маршрут</p>
+          <h2 class="section-title">От первого шага к уверенной практике</h2>
+          <p class="section-description">
+            Не нужно знать всё заранее. Начни с основ и открывай следующий этап, когда будешь готов.
+          </p>
+          <a class="text-link" href="./pages/education.html">Посмотреть план обучения <span aria-hidden="true">↗</span></a>
+        </div>
+        <ol class="learning-steps">
+          <li class="learning-step">
+            <span class="learning-step__number">01</span>
+            <div>
+              <h3>Разберись в основах</h3>
+              <p>Пойми, как устроена веб-страница и из чего складывается интерфейс.</p>
+            </div>
+            <span class="learning-step__tag">HTML · CSS</span>
+          </li>
+          <li class="learning-step">
+            <span class="learning-step__number">02</span>
+            <div>
+              <h3>Добавь интерактивность</h3>
+              <p>Научись описывать логику и создавать страницы, которые реагируют на действия.</p>
+            </div>
+            <span class="learning-step__tag">JavaScript</span>
+          </li>
+          <li class="learning-step">
+            <span class="learning-step__number">03</span>
+            <div>
+              <h3>Создавай и улучшай</h3>
+              <p>Применяй знания в проектах, учись находить ошибки и доводить работу до результата.</p>
+            </div>
+            <span class="learning-step__tag">Практика</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="values" id="about">
+        <div class="values__image-wrap">
+          <img
+            class="values__image"
+            src="./images/image-people.png"
+            alt="Люди вместе учатся и делятся знаниями"
+            loading="lazy"
+          />
+          <span class="values__image-note">Учиться интереснее вместе</span>
+        </div>
+        <div class="values__content">
+          <p class="eyebrow">Наш подход</p>
+          <h2 class="section-title">Учёба должна приближать к реальному результату</h2>
+          <ul class="values__list">
+            <li>
+              <span>01</span>
+              <div><h3>Объясняем понятно</h3><p>Разбираем сложные темы простым языком и на примерах.</p></div>
+            </li>
+            <li>
+              <span>02</span>
+              <div><h3>Закрепляем практикой</h3><p>Помогаем применять новые знания в задачах и проектах.</p></div>
+            </li>
+            <li>
+              <span>03</span>
+              <div><h3>Двигаемся последовательно</h3><p>Показываем, что изучать сейчас и куда двигаться дальше.</p></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="home-cta" id="start">
+        <p class="eyebrow">Первый трек для начинающих</p>
+        <h2>Начни с первого модуля</h2>
+        <p>Пять модулей проведут тебя от основ HTML до создания интерфейса на React.</p>
+        <a class="button home-cta__button" href="./pages/modules/html.html">
+          <span class="button_title">Начать с HTML</span>
+          <span class="home-cta__arrow" aria-hidden="true">↗</span>
+        </a>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="footer__main">
+        <a class="footer__brand" href="./index.html">Лисий код<span>Учись. Создавай. Расти.</span></a>
+        <p class="footer__description">
+          Понятный путь в веб-разработку — от первых шагов до проектов, созданных своими руками.
+        </p>
+        <nav aria-label="Навигация в подвале">
+          <ul class="footer__links">
+            <li><a href="./pages/directions.html">Направления</a></li>
+            <li><a href="./pages/education.html">Обучение</a></li>
+            <li><a href="./pages/projects.html">Проекты</a></li>
+            <li><a href="./pages/about.html">О проекте</a></li>
+            <li><a href="./pages/contacts.html">Контакты</a></li>
+            <li><a href="https://www.youtube.com/@FoxCodeJS" target="_blank" rel="noopener noreferrer">Канал на YouTube ↗</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© Лисий код, 2026</span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </footer>
   </body>
 </html>

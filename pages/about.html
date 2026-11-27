@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="О миссии, принципах и текущем этапе проекта «Лисий код»." />
     <title>О проекте — Лисий код</title>
     <link rel="stylesheet" href="../css/reset.css" />
     <link rel="stylesheet" href="../css/fonts.css" />
@@ -10,109 +11,105 @@
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/subpages.css" />
   </head>
-  <body>
+  <body id="top">
     <header class="header">
       <div class="header_container">
-        <div class="header__logo logotype">
+        <div class="logotype">
           <a href="../index.html" class="logotype__link" aria-label="Лисий код — на главную">
             <img class="logotype__img" src="../images/logon.png" alt="" />
             <span class="logotype__text">Лисий код</span>
           </a>
         </div>
-
-        <!--
-          <nav> используется один раз для одной навигационной области.
-          Вложенный <nav> внутри другого был лишним; правая зона вынесена отдельно.
-          О структуре навигации: https://developer.mozilla.org/ru/docs/Web/HTML/Element/nav
-          О доступных названиях областей: https://developer.mozilla.org/ru/docs/Web/Accessibility/ARIA/Attributes/aria-label
-        -->
         <nav class="header_nav nav" aria-label="Основная навигация">
           <ul class="nav__list">
-            <li class="nav__item"><a href="./index.html" class="nav__link">Главная</a></li>
-            <li class="nav__item">
-              <a href="./directions.html" class="nav__link">Направления</a>
-            </li>
-            <li class="nav__item">
-              <a href="./education.html" class="nav__link">Обучение</a>
-            </li>
+            <li class="nav__item"><a href="../index.html" class="nav__link">Главная</a></li>
+            <li class="nav__item"><a href="./directions.html" class="nav__link">Направления</a></li>
+            <li class="nav__item"><a href="./education.html" class="nav__link">Обучение</a></li>
             <li class="nav__item"><a href="./blog.html" class="nav__link">Блог</a></li>
             <li class="nav__item"><a href="./courses.html" class="nav__link">Курсы</a></li>
             <li class="nav__item nav__item--dropdown">
               <a href="./about.html" class="nav__link" aria-haspopup="true">Ещё</a>
               <ul class="nav__sublist">
-                <li class="nav__subitem">
-                  <a href="./about.html" aria-current="page" class="nav__sublink active"
-                    >О проекте</a
-                  >
-                </li>
-                <li class="nav__subitem">
-                  <a href="./projects.html" class="nav__sublink">Проекты</a>
-                </li>
-                <li class="nav__subitem">
-                  <a href="./materials.html" class="nav__sublink">Материалы</a>
-                </li>
-                <li class="nav__subitem">
-                  <a href="./tips.html" class="nav__sublink">Советы</a>
-                </li>
-                <li class="nav__subitem">
-                  <a href="./contacts.html" class="nav__sublink">Контакты</a>
-                </li>
+                <li><a href="./about.html" class="nav__sublink" aria-current="page">О проекте</a></li>
+                <li><a href="./projects.html" class="nav__sublink">Проекты</a></li>
+                <li><a href="./materials.html" class="nav__sublink">Материалы</a></li>
+                <li><a href="./tips.html" class="nav__sublink">Советы</a></li>
+                <li><a href="./contacts.html" class="nav__sublink">Контакты</a></li>
               </ul>
             </li>
           </ul>
         </nav>
-
         <div class="navbar-right">
-          <button type="button" class="navbar-right__button button">
-            <span class="button_title">Let's talk</span>
-          </button>
+          <a class="button navbar-right__button" href="./contacts.html"><span class="button_title">Связаться</span></a>
           <div class="navbar-right__border border"></div>
-          <ul class="navbar-right__list">
-            <li class="navbar-right__item">
-              <a href="#" class="navbar-right__link link-icon" aria-label="LinkedIn">LN</a>
-            </li>
-            <li class="navbar-right__item">
-              <a href="#" class="navbar-right__link link-icon" aria-label="Instagram">IN</a>
-            </li>
-            <li class="navbar-right__item">
-              <a href="#" class="navbar-right__link link-icon" aria-label="YouTube">YT</a>
-            </li>
-          </ul>
+          <ul class="navbar-right__list"><li class="navbar-right__item"><a href="https://www.youtube.com/@FoxCodeJS" target="_blank" rel="noopener noreferrer" class="navbar-right__link link-icon" aria-label="Канал «Лисий Код» на YouTube">YT</a></li></ul>
         </div>
       </div>
       <div class="header_border border"></div>
     </header>
+
     <main class="subpage-main">
       <section class="subpage-hero">
-        <h1 class="subpage-title">О проекте</h1>
+        <div>
+          <p class="subpage-eyebrow">Знакомство с проектом</p>
+          <h1 class="subpage-title">О проекте</h1>
+        </div>
         <p class="subpage-intro">
-          «Лисий код» — место, где обучение фронтенду строится вокруг ясного объяснения и реальной
-          практики.
+          «Лисий код» — русскоязычная образовательная платформа о веб-разработке. Здесь можно
+          разобраться в основах, выбрать учебный маршрут и закрепить знания небольшими проектами.
         </p>
       </section>
       <section class="subpage-section">
-        <h2 class="subpage-section-title">Наш подход</h2>
+        <h2 class="subpage-section-title">На чём строится обучение</h2>
         <div class="subpage-grid">
           <article class="subpage-card">
             <h3 class="subpage-card-title">Понятно</h3>
-            <p class="subpage-card-text">
-              Объясняем сложные темы без лишнего жаргона и связываем правила с примерами.
-            </p>
+            <p class="subpage-card-text">Объясняем новые понятия простым языком, показываем примеры и поясняем незнакомые слова.</p>
           </article>
           <article class="subpage-card">
-            <h3 class="subpage-card-title">Практично</h3>
-            <p class="subpage-card-text">
-              Каждая тема завершается задачей, которую можно повторить и показать в портфолио.
-            </p>
+            <h3 class="subpage-card-title">На практике</h3>
+            <p class="subpage-card-text">После теории предлагаем попробовать тему в коде: изменить страницу, решить задачу или собрать небольшой интерфейс.</p>
           </article>
           <article class="subpage-card">
-            <h3 class="subpage-card-title">Современно</h3>
-            <p class="subpage-card-text">
-              Уделяем внимание адаптивности, доступности, производительности и качественному коду.
-            </p>
+            <h3 class="subpage-card-title">По шагам</h3>
+            <p class="subpage-card-text">Начинаем с веб-основ, затем добавляем JavaScript и постепенно переходим к самостоятельным проектам.</p>
           </article>
         </div>
       </section>
+      <section class="subpage-section">
+        <h2 class="subpage-section-title">Что доступно сейчас</h2>
+        <p class="subpage-card-text">
+          Это первая статическая версия сайта: учебные страницы, маршруты, задания и подборки ссылок.
+          Регистрация, сохранение прогресса и автоматическая проверка заданий пока не предусмотрены.
+        </p>
+        <div class="subpage-callout">
+          Цель MVP — проверить структуру и содержание платформы, чтобы сделать следующий шаг на
+          основе реальных учебных потребностей.
+        </div>
+        <a class="subpage-link" href="./directions.html">Посмотреть направления →</a>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="footer__main">
+        <a class="footer__brand" href="../index.html">Лисий код<span>Учись. Создавай. Расти.</span></a>
+        <p class="footer__description">Понятный путь в веб-разработку — от первых шагов до проектов, созданных своими руками.</p>
+        <nav aria-label="Навигация в подвале">
+          <ul class="footer__links">
+            <li><a href="./directions.html">Направления</a></li>
+            <li><a href="./education.html">Обучение</a></li>
+            <li><a href="./projects.html">Проекты</a></li>
+            <li><a href="./materials.html">Материалы</a></li>
+            <li><a href="./blog.html">Блог</a></li>
+            <li><a href="./contacts.html">Контакты</a></li>
+            <li><a href="https://www.youtube.com/@FoxCodeJS" target="_blank" rel="noopener noreferrer">Канал на YouTube ↗</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© Лисий код, 2026</span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </footer>
   </body>
 </html>

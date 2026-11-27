@@ -1,0 +1,85 @@
+---
+layout: layouts/base.njk
+---
+{% set lessons = collections.courseLessons | lessonsForModule(moduleId, trackId) %}
+{% set track = collections.courseTracks | trackById(trackId) %}
+<main class="subpage-main">
+  <nav class="learning-breadcrumbs" aria-label="Хлебные крошки">
+    <ol>
+      <li><a href="../courses.html">Курсы</a></li>
+      <li><a href="../tracks/{{ trackId }}.html">{{ track.data.title | escape }}</a></li>
+      <li aria-current="page">Модуль {{ title | escape }}</li>
+    </ol>
+  </nav>
+  <header class="subpage-hero">
+    <div>
+      <p class="subpage-eyebrow">Модуль {{ moduleOrder | twoDigits }} · {{ lessons | length }} уроков · проектная практика</p>
+      <h1 class="subpage-title">{{ title | escape }}</h1>
+    </div>
+    <p class="subpage-intro">{{ description | escape }}</p>
+  </header>
+  <figure class="module-visual">
+    <img
+      src="../../images/{{ diagram | escape }}"
+      alt="{{ diagramAlt | escape }}"
+      width="760"
+      height="340"
+    />
+    <figcaption>{{ diagramCaption | escape }}</figcaption>
+  </figure>
+  <div class="track-page">
+    <section class="learning-panel">
+      <h2>Результат модуля</h2>
+      <p>{{ outcome | escape }}</p>
+      <p>Статус: <span data-module-progress="{{ moduleId | escape }}">Не начат</span></p>
+    </section>
+    <section aria-labelledby="{{ moduleId }}-lessons">
+      <h2 class="subpage-section-title" id="{{ moduleId }}-lessons">Уроки по порядку</h2>
+      <ol class="track-module-list">
+        {% for lesson in lessons %}
+          <li class="track-module-card">
+            <h2>
+              <span class="track-module-card__number">{{ lesson.data.lessonOrder | twoDigits }}</span>
+              {{ lesson.data.title | escape }}
+            </h2>
+            <p>{{ lesson.data.description | escape }}</p>
+            <a class="subpage-link" href="../lessons/{{ lesson.fileSlug }}.html">Перейти к уроку →</a>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {{ content | safe }}
+    <form class="course-quiz" data-module-quiz="{{ moduleId | escape }}" data-module-name="{{ title | escape }}">
+      <h2>Проверка знаний</h2>
+      {% for question in quiz %}
+        {% set questionIndex = loop.index %}
+        <fieldset
+          class="course-quiz__question"
+          data-correct="{{ question.correct | escape }}"
+          data-explanation="{{ question.explanation | escape }}"
+        >
+          <legend>{{ question.prompt | escape }}</legend>
+          {% for option in question.options %}
+            <label>
+              <input
+                type="radio"
+                name="{{ moduleId }}-q{{ questionIndex }}"
+                value="{{ option.value | escape }}"
+                {% if loop.first %}required{% endif %}
+              />
+              {{ option.text | escape }}
+            </label>
+          {% endfor %}
+          <p class="course-quiz__feedback" data-question-feedback></p>
+        </fieldset>
+      {% endfor %}
+      <button class="button course-quiz__submit" type="submit" disabled>
+        <span class="button_title">Проверить ответы</span>
+      </button>
+      <p class="course-quiz__result" data-quiz-result role="status" aria-live="polite"></p>
+    </form>
+    <p class="learning-progress-message" data-progress-status role="status" aria-live="polite">
+      Результаты сохраняются в этом браузере и на этом устройстве.
+    </p>
+  </div>
+</main>

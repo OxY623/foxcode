@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title description">
+  <title id="title">TypeScript проверяет контракт данных</title>
+  <desc id="description">Неизвестные данные описываются типами и проверяются до использования в приложении.</desc>
+  <rect width="760" height="340" rx="24" fill="#f3f0eb"/>
+  <g font-family="Arial, sans-serif">
+    <rect x="42" y="93" width="162" height="132" rx="16" fill="#fff" stroke="#d7cfc4" stroke-width="3"/>
+    <text x="123" y="126" fill="#211f1d" font-size="17" font-weight="700" text-anchor="middle">Входные данные</text>
+    <text x="65" y="159" fill="#625e5a" font-size="14">API · форма</text>
+    <text x="65" y="184" fill="#625e5a" font-size="14">пользовательский ввод</text>
+    <path d="M211 159h78m-12-10 12 10-12 10" fill="none" stroke="#486c98" stroke-width="4"/>
+    <rect x="298" y="72" width="196" height="174" rx="16" fill="#dce8f3" stroke="#486c98" stroke-width="3"/>
+    <text x="396" y="107" fill="#315777" font-size="17" font-weight="700" text-anchor="middle">Контракт типов</text>
+    <text x="320" y="142" fill="#315777" font-family="monospace" font-size="14">type User = {</text>
+    <text x="338" y="166" fill="#315777" font-family="monospace" font-size="14">id: number;</text>
+    <text x="338" y="190" fill="#315777" font-family="monospace" font-size="14">name: string;</text>
+    <text x="320" y="216" fill="#315777" font-family="monospace" font-size="14">};</text>
+    <path d="M501 159h73m-12-10 12 10-12 10" fill="none" stroke="#486c98" stroke-width="4"/>
+    <rect x="582" y="93" width="136" height="132" rx="16" fill="#fff" stroke="#6b8d68" stroke-width="3"/>
+    <circle cx="650" cy="139" r="22" fill="#e1eddc"/>
+    <path d="m640 139 7 7 14-16" fill="none" stroke="#52774f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="650" y="184" fill="#31533b" font-size="15" font-weight="700" text-anchor="middle">Надёжный код</text>
+    <text x="380" y="300" fill="#625e5a" font-size="14" text-anchor="middle">Типы помогают заметить несоответствие до выполнения программы</text>
+  </g>
+</svg>

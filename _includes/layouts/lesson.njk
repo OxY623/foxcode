@@ -1,0 +1,87 @@
+---
+layout: layouts/base.njk
+---
+{% set module = collections.courseModules | moduleById(moduleId, trackId) %}
+{% set moduleLessons = collections.courseLessons | lessonsForModule(moduleId, trackId) %}
+{% set trackLessons = collections.courseLessons | lessonsForTrack(trackId) %}
+{% set track = collections.courseTracks | trackById(trackId) %}
+{% set lessonIndex = trackLessons | indexByLessonId(lessonId) %}
+{% set previous = trackLessons[lessonIndex - 1] %}
+{% set next = trackLessons[lessonIndex + 1] %}
+<main class="subpage-main">
+  <nav class="learning-breadcrumbs" aria-label="Хлебные крошки">
+    <ol>
+      <li><a href="../courses.html">Курсы</a></li>
+      <li><a href="../tracks/{{ trackId }}.html">{{ track.data.title | escape }}</a></li>
+      <li><a href="../modules/{{ moduleId }}.html">Модуль {{ module.data.title | escape }}</a></li>
+      <li aria-current="page">{{ title | escape }}</li>
+    </ol>
+  </nav>
+  <div class="learning-layout">
+    <aside class="learning-sidebar">
+      <h2>Модуль {{ module.data.moduleOrder | twoDigits }} · {{ module.data.title | escape }}</h2>
+      <ol>
+        {% for item in moduleLessons %}
+          <li>
+            <a
+              href="./{{ item.fileSlug }}.html"
+              {% if item.data.lessonId == lessonId %}aria-current="page"{% endif %}
+            >
+              {{ item.data.title | escape }}
+              <span data-lesson-status="{{ item.data.lessonId | escape }}">Не пройден</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+      <a class="subpage-link" href="../modules/{{ moduleId }}.html">Страница модуля →</a>
+    </aside>
+    <article class="lesson-page">
+      <header>
+        <p class="subpage-eyebrow">
+          Модуль {{ moduleOrder | twoDigits }} · Урок {{ lessonIndex + 1 }} из {{ trackLessons | length }} · около {{ duration }} минут
+        </p>
+        <h1>{{ title | escape }}</h1>
+        <p class="lesson-page__lead">{{ lead | escape }}</p>
+      </header>
+      <figure class="module-visual">
+        <img
+          src="../../images/{{ diagram | escape }}"
+          alt="{{ diagramAlt | escape }}"
+          width="760"
+          height="340"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{{ diagramCaption | escape }}</figcaption>
+      </figure>
+      {{ content | safe }}
+      <div class="lesson-complete">
+        <button
+          class="button lesson-complete__button"
+          type="button"
+          data-lesson-complete
+          data-lesson-id="{{ lessonId | escape }}"
+        >
+          <span class="button_title">Отметить урок пройденным</span>
+        </button>
+        <p class="lesson-progress-status" data-lesson-status="{{ lessonId | escape }}">Урок пока не отмечен</p>
+        <p class="learning-progress-message" data-progress-status role="status" aria-live="polite">
+          Прогресс сохраняется только в этом браузере и на этом устройстве.
+        </p>
+      </div>
+      <nav class="lesson-carousel" aria-label="Переход между уроками">
+        {% if previous %}
+          <a href="./{{ previous.fileSlug }}.html">← Назад: {{ previous.data.title | escape }}</a>
+        {% else %}
+          <a href="../modules/{{ moduleId }}.html">← Назад: {{ module.data.title | escape }}</a>
+        {% endif %}
+        <span class="lesson-carousel__position">Урок {{ lessonIndex + 1 }} из {{ trackLessons | length }}</span>
+        {% if next %}
+          <a href="./{{ next.fileSlug }}.html">Далее: {{ next.data.title | escape }} →</a>
+        {% else %}
+          <a href="../tracks/{{ trackId }}.html#final-project">К итоговому проекту →</a>
+        {% endif %}
+      </nav>
+    </article>
+  </div>
+</main>

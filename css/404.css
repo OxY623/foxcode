@@ -1,0 +1,63 @@
+.error-page {
+}
+
+.error-page__container {
+}
+
+.error-page__content {
+}
+
+.error-page__code {
+}
+
+.error-page__title {
+}
+
+.error-page__description {
+}
+
+.error-page__actions {
+}
+
+.error-page__button {
+}
+
+.error-page__button--primary {
+}
+
+.error-page__button--secondary {
+}
+
+.error-page__illustration {
+}
+
+.error-page {
+  padding-top: 40px;
+}
+
+.error-page__illustration {
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(circle at center, #ffffff 0, #f3f0eb 72%);
+}
+
+.error-page__illustration::before {
+  position: relative;
+  z-index: 1;
+  color: var(--accent-color);
+  font-size: clamp(72px, 10vw, 112px);
+  letter-spacing: -0.08em;
+}
+
+.error-page__illustration::after {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  color: #625e5a;
+  content: 'Лиса не нашла путь';
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: center;
+  text-transform: uppercase;
+}
